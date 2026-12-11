@@ -591,7 +591,7 @@ so it costs nothing between sessions.
 - **Build and deploy:** binaries are cross-compiled locally for `linux/arm64` and shipped
   through a short-lived S3 bucket, so the private repository is never cloned onto the server.
 - **Commands:** `make demo-up`, `demo-spike`, `demo-crash`, `demo-fault`, `demo-down`, with a
-  10-minute walkthrough in `docs/demo.md`.
+  10-minute walkthrough in `docs/walkthrough.md`.
 - **Cost** (on-demand us-east-1, about $0.145/h + $0.0725/h, plus two public IPv4 addresses
   and disks): about $0.23 an hour, so a 2-hour session is about $0.50. Rates are checked
   against AWS's price list when the account is created.

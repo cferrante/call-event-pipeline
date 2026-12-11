@@ -80,6 +80,12 @@ pkill -USR1 -f attribution-drill            # fault on; again to turn it off
 
 With traffic flowing, the monitor fires *acked but not written* (and, 30 s later, *arrivals
 stopped*, since the canary's rows aren't written either) and emails the alert to the mail sink.
+The first needs at least 100 events acknowledged in a minute, more than the canary sends, so
+send a burst while the fault is on:
+
+```bash
+for i in $(seq 1 150); do go run ./cmd/sendhook -channel sms -body "drill $i" >/dev/null; done
+```
 
 To recover, turn the fault off and replay the stream from just before it started. Only the
 missing rows are written, and attribution can keep running meanwhile:

@@ -35,7 +35,7 @@ before concluding something does or doesn't exist.
 - `docs/concepts.md` explains NATS, JetStream and the patterns used. Link to it rather than
   re-explaining a term.
 - `docs/decisions/` holds decision records; `docs/postmortems/` incident write-ups.
-- `docs/demo.md` is the 10-minute demo on AWS; `docs/pitch.md` the one-page summary for a
+- `docs/walkthrough.md` is the 10-minute walkthrough on AWS; `docs/pitch.md` the one-page summary for a
   non-technical reader.
 - `README.md` is the entry point: what the system is, why, and what it proves.
   `docs/running.md` is how to run, try and test it locally.

@@ -11,8 +11,7 @@ a business can least afford to lose one. Lead systems tend to fail in one of two
 rush: webhooks time out and leads vanish, or everything slows down, including the AI that
 decides which contacts are sales leads.
 
-This project shows a design that avoids both, and proves it with measurements rather than
-claims.
+This pipeline is designed to avoid both, and every claim below is measured.
 
 ## How it works
 
@@ -75,8 +74,18 @@ Milestones 1 to 3 are complete:
   alerts and replay recovery; the crash test; an on-demand AWS environment and server
   benchmarks.
 
-Next candidates: batched attribution (today about 620 contacts a second, saved one at a time)
-and a priority lane so urgent sales leads skip a backlog.
+**Parked on 2026-12-11.** No further work is planned. It does what it set out to do: no lost or
+duplicated contacts under a spike, with every claim above measured.
+
+What's missing:
+
+- **Not hosted.** The AWS environment is brought up on demand for benchmarks and torn down
+  afterwards, so there's no live version to try.
+- **Real providers aren't connected.** Twilio and SendGrid are simulated against their
+  published webhook contracts.
+- **Attribution saves one contact at a time,** about 620 a second. A long rush builds a backlog
+  that clears only after it ends. Batched writes would fix that, but they aren't built.
+- **No priority lane,** so urgent sales leads wait in the same backlog as everything else.
 
 ## Stack
 
@@ -88,8 +97,9 @@ Everything runs natively on Linux, without Docker, using free and open-source to
 Run it on your own machine with [running locally](docs/running.md): setup, the services, a few
 signed test webhooks, the silent-failure drill and the tests.
 
-A hosted live demo on AWS is planned. Until it's up, the [10-minute demo runbook](docs/demo.md)
-walks through it step by step, with the expected result of each step.
+The [10-minute walkthrough](docs/walkthrough.md) runs the same spike and silent-failure drill
+on the on-demand AWS environment (about $0.23 an hour while it's up), with the expected result
+of each step.
 
 ## How it was built
 

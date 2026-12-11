@@ -1,4 +1,4 @@
-# Demo: a 10-minute walkthrough
+# A 10-minute walkthrough on AWS
 
 A live demonstration on the [AWS demo environment](../infra/demo/README.md): a 1,000/s spike
 absorbed with nothing lost, then a silent failure caught by email and repaired by replay. The
